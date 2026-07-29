@@ -1,13 +1,11 @@
 /* ---------------------------------------------------------------
    Jad Agha — personal site
-   Direction: "Two Clocks". One life on two clocks, two daylights.
-   The page begins in Gulf light and crosses into London light
-   at 2023, because that is when he actually moved.
+   Direction: "Two Clocks". One life, two cities, two live clocks.
+   The page sits in Gulf light throughout.
    --------------------------------------------------------------- */
 
 :root {
   --gulf:   #F7F1E6;   /* bleached warm sand-white — Dubai daylight */
-  --london: #D3DBDF;   /* cool overcast grey — London daylight      */
   --ink:    #191C1E;
   --amber:  #B0682A;   /* burnt, muted — Gulf accent                */
   --slate:  #2F4858;   /* London accent                             */
@@ -29,10 +27,8 @@
 
 html {
   background: var(--gulf);
-  transition: background-color 900ms ease;
   scroll-behavior: smooth;
 }
-html[data-light="lon"] { background: var(--london); }
 
 body {
   margin: 0;
@@ -77,10 +73,6 @@ a { color: inherit; }
   border-bottom: 1px solid var(--hair);
   backdrop-filter: blur(8px);
   background: color-mix(in srgb, var(--gulf) 78%, transparent);
-  transition: background-color 900ms ease;
-}
-html[data-light="lon"] .masthead {
-  background: color-mix(in srgb, var(--london) 78%, transparent);
 }
 
 .masthead__name {
@@ -426,8 +418,6 @@ ul.plain li:first-child { border-top: 0; }
 /* --- reduced motion --------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; transition: none; }
-  .masthead { transition: none; }
+  html { scroll-behavior: auto; }
   .clock__sep { animation: none; }
-  .mail { transition: none; }
 }

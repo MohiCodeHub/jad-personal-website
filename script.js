@@ -1,5 +1,4 @@
-/* Two Clocks — live time in both cities, and a page whose daylight
-   follows the biography: Gulf light until 2023, London light after. */
+/* Two Clocks — live local time in both of his cities. */
 
 (function () {
   'use strict';
@@ -45,21 +44,4 @@
 
   renderClocks();
   setInterval(renderClocks, 15000);
-
-  /* --- the daylight -------------------------------------------- */
-
-  var lit = document.querySelectorAll('[data-city]');
-  if (!lit.length || !('IntersectionObserver' in window)) return;
-
-  var root = document.documentElement;
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        root.setAttribute('data-light', entry.target.dataset.city);
-      }
-    });
-  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-
-  lit.forEach(function (el) { observer.observe(el); });
 })();
